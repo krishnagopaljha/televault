@@ -1,0 +1,57 @@
+{
+  "name": "televault",
+  "version": "1.0.0",
+  "author": "TeleVault",
+  "description": "Minimalist cloud drive folder backed by Telegram API",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win portable",
+    "postbuild:exe": "node -e \"const fs=require('fs');['dist/win-unpacked','dist/.icon-ico','dist/builder-debug.yml','dist/builder-effective-config.yaml'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\"",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "telegram",
+    "cloud-drive",
+    "televault",
+    "electron",
+    "webdav"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "mime-types": "^2.1.35",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.televault.app",
+    "productName": "TeleVault",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "logo.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "TeleVault-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "TeleVault.exe"
+    }
+  }
+}

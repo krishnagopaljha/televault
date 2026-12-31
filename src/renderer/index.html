@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeleVault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <img src="../assets/logo.png" alt="TeleVault" class="titlebar-logo" />
+      <span class="titlebar-title">TeleVault</span>
+    </div>
+  </div>
+
+  <!-- AUTHORIZATION VIEW -->
+  <main id="authView" class="container">
+    <div class="card">
+      <div class="brand-hero">
+        <img src="../assets/logo.png" alt="TeleVault" class="hero-logo" />
+        <h1>Authorize Telegram</h1>
+        <p>Sign in once to mount your Telegram storage as a local PC drive.</p>
+      </div>
+
+      <div id="authStepCredentials" class="form-stack">
+        <div class="field">
+          <label for="inputApiId">API ID</label>
+          <input id="inputApiId" type="text" placeholder="e.g. 12345678" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="inputApiHash">API Hash</label>
+          <input id="inputApiHash" type="password" placeholder="32-character hex hash" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="inputPhone">Phone Number</label>
+          <input id="inputPhone" type="text" placeholder="+1 555 010 9999" />
+        </div>
+        <button id="btnStartAuth" class="btn btn-primary btn-full">Continue</button>
+        <p class="hint">
+          Get API ID &amp; Hash from <a href="#" id="linkMyTg">my.telegram.org</a>
+        </p>
+      </div>
+
+      <div id="authStepCode" class="form-stack hidden">
+        <div class="field">
+          <label for="inputCode">Verification Code</label>
+          <input id="inputCode" type="text" placeholder="Enter code sent to Telegram" />
+        </div>
+        <div class="row">
+          <button id="btnSubmitCode" class="btn btn-primary flex-1">Verify</button>
+          <button id="btnCancelAuth" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+
+      <div id="authStepPassword" class="form-stack hidden">
+        <div class="field">
+          <label for="inputPassword">Two-Step Password</label>
+          <input id="inputPassword" type="password" placeholder="Enter 2FA password" />
+        </div>
+        <div class="row">
+          <button id="btnSubmitPassword" class="btn btn-primary flex-1">Unlock</button>
+          <button id="btnCancelAuth2" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+
+      <div id="authError" class="alert-error hidden"></div>
+    </div>
+  </main>
+
+  <!-- DRIVE CONTROL VIEW -->
+  <main id="driveView" class="container hidden">
+    <!-- Account Bar -->
+    <div class="account-bar">
+      <div class="account-info">
+        <span class="dot dot-ok"></span>
+        <span id="userLabel" class="account-name">Connected</span>
+      </div>
+      <button id="btnLogout" class="link-btn">Sign Out</button>
+    </div>
+
+    <!-- Primary Drive Card -->
+    <section class="card drive-card">
+      <div class="drive-top">
+        <div class="drive-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
+        </div>
+        <div class="drive-meta">
+          <div id="driveStateTitle" class="drive-title">PC Drive Not Mounted</div>
+          <div id="driveStateSub" class="drive-sub">Select a drive letter to mount in Windows Explorer</div>
+        </div>
+      </div>
+
+      <div class="drive-controls">
+        <select id="selectDriveLetter" class="drive-select" aria-label="Drive letter"></select>
+        <button id="btnMountToggle" class="btn btn-primary flex-1">Mount Drive</button>
+        <button id="btnOpenDrive" class="btn btn-secondary" title="Open in Explorer">Open</button>
+      </div>
+    </section>
+
+    <!-- Configuration Card -->
+    <section class="card settings-card">
+      <div class="setting-row">
+        <div class="min-w-0">
+          <div class="setting-label">Local Drive Cache</div>
+          <div id="driveFolderPath" class="setting-desc mono truncate"></div>
+        </div>
+        <button id="btnPickFolder" class="btn btn-ghost btn-sm">Change</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Auto-Mount on Startup</div>
+          <div class="setting-desc">Mount drive automatically at Windows login</div>
+        </div>
+        <label class="switch">
+          <input id="chkAutoMountDrive" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Run in Background</div>
+          <div class="setting-desc">Keep drive syncing in tray when window is closed</div>
+        </div>
+        <label class="switch">
+          <input id="chkRunAtStartup" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Live Background Sync Footer -->
+    <footer class="status-footer">
+      <div class="status-left">
+        <span id="watchDot" class="dot dot-idle"></span>
+        <span id="statusText">Background sync idle</span>
+      </div>
+      <span id="statSummary" class="mono muted">0 files · 0 B</span>
+    </footer>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+</html>
