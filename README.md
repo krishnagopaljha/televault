@@ -13,124 +13,108 @@
 
 ---
 
-## What is TeleVault?
+## Overview
 
-I built **TeleVault** to solve a simple problem: cloud storage is useful, but maintaining multiple storage subscriptions just to store and access personal files can be unnecessary.
+**TeleVault** transforms Telegram into a personal cloud storage drive for Windows.
 
-TeleVault turns your existing Telegram account into a personal cloud storage solution by connecting Telegram's cloud infrastructure directly to your Windows computer.
+By connecting to Telegram through the MTProto protocol, TeleVault makes your private **Saved Messages** accessible as a virtual Windows drive (e.g., `T:\`). This allows you to upload, download, organize, and access your cloud-stored files directly through Windows File Explorer, just like a regular local drive.
 
-Once connected, TeleVault mounts your Telegram **Saved Messages** as a virtual drive (for example, `T:\`) that appears in Windows File Explorer.
+Instead of managing files through Telegram's chat interface, TeleVault provides a familiar file-system experience while using Telegram as its underlying cloud storage infrastructure.
 
-Instead of manually opening Telegram, uploading documents, downloading files, and managing everything through chat, you can interact with your Telegram storage just like a normal computer drive.
+### Features
 
-Simply copy files into the mounted drive, and TeleVault handles the synchronization with Telegram in the background.
+- **Telegram-Powered Cloud Storage:** Uses your Telegram Saved Messages as the cloud storage backend.
+- **Virtual Windows Drive:** Mount your Telegram storage using any available drive letter (`D:`–`Z:`).
+- **File Explorer Integration:** Manage files through Windows Explorer, editors, and terminal applications.
+- **Automatic Synchronization:** Synchronizes files between the mounted drive and Telegram.
+- **Large File Handling:** Automatically splits large files into smaller Telegram-compatible parts and reconstructs them during retrieval.
+- **Background Operation:** Continues running in the system tray.
+- **Auto-Mount on Startup:** Automatically reconnects and mounts the virtual drive when Windows starts.
+- **Local Credential Storage:** Stores Telegram API credentials and session information locally.
 
-### What can you do with it?
-
-- **Use Telegram as Cloud Storage:** Repurpose your Telegram Saved Messages as your personal cloud storage backend.
-- **Mount a Virtual Drive:** Connect your Telegram storage to Windows using any available drive letter (`D:`–`Z:`).
-- **Manage Files Normally:** Copy, move, organize, and access files through Windows File Explorer.
-- **Automatic Synchronization:** Files placed in the mounted drive are synchronized with your Telegram account.
-- **Large File Support:** Automatically split large files into smaller parts for Telegram upload and reconstruct them during retrieval.
-- **Background Operation:** Keep TeleVault running quietly in the Windows system tray.
-- **Automatic Drive Mounting:** Optionally reconnect and mount your drive when Windows starts.
-- **Local Credential Management:** Keep your Telegram authentication credentials and session information on your own computer.
-
-**The concept is simple: Telegram provides the cloud storage, while TeleVault provides the drive interface.**
+**Telegram provides the cloud storage. TeleVault makes it accessible as a Windows drive.**
 
 ---
 
 ## How It Works
 
-TeleVault acts as a bridge between your Windows computer and Telegram's cloud infrastructure.
+TeleVault acts as a bridge between Windows and Telegram's cloud infrastructure.
 
-<pre>
-       YOUR WINDOWS COMPUTER
-       ┌──────────────────────────┐
-       │                          │
-       │     Windows Explorer     │
-       │                          │
-       │       T:\ TeleVault      │
-       │                          │
-       └────────────┬─────────────┘
-                    │
-                    │ File Operations
-                    ▼
-       ┌──────────────────────────┐
-       │                          │
-       │        TeleVault         │
-       │                          │
-       │   Virtual Drive Layer    │
-       │   Sync Engine            │
-       │   File Management        │
-       │                          │
-       └────────────┬─────────────┘
-                    │
-                    │ Telegram MTProto
-                    ▼
-       ┌──────────────────────────┐
-       │                          │
-       │      Telegram Cloud      │
-       │                          │
-       │      Saved Messages      │
-       │                          │
-       │    Your Cloud Storage    │
-       │                          │
-       └──────────────────────────┘
-</pre>
+```text
+       WINDOWS COMPUTER
+       ┌───────────────────────┐
+       │   Windows Explorer    │
+       │                       │
+       │      T:\ TeleVault    │
+       └───────────┬───────────┘
+                   │
+                   ▼
+       ┌───────────────────────┐
+       │       TeleVault       │
+       │                       │
+       │    Virtual Drive      │
+       │    Sync Engine        │
+       │    File Management    │
+       └───────────┬───────────┘
+                   │
+                   │ Telegram MTProto
+                   ▼
+       ┌───────────────────────┐
+       │     Telegram Cloud    │
+       │                       │
+       │    Saved Messages     │
+       │                       │
+       └───────────────────────┘
+```
 
-1. Connect your Telegram account using your API credentials.
-2. TeleVault authenticates your account through Telegram MTProto.
-3. Select a drive letter and mount your Telegram storage.
-4. Access the drive through Windows Explorer.
-5. Add or manage files as you normally would.
-6. TeleVault handles communication and synchronization with Telegram in the background.
+1. Authenticate your Telegram account.
+2. Establish a connection through Telegram MTProto.
+3. Select an available Windows drive letter.
+4. Mount Telegram storage as a virtual drive.
+5. Manage files through Windows Explorer.
+6. TeleVault handles cloud synchronization in the background.
 
 ---
 
-## Installation & Setup
+## Setup Guide
 
 ### Step 1: Get Telegram API Credentials
-
-TeleVault uses Telegram's official API to communicate with your account.
 
 1. Visit [my.telegram.org](https://my.telegram.org).
 2. Sign in using your Telegram phone number.
 3. Open **API development tools**.
 4. Create an application by providing an App Title and Short Name.
-5. Copy your generated `api_id` and `api_hash`.
+5. Copy your `api_id` and `api_hash`.
 
 Keep these credentials private.
 
-### Step 2: Install TeleVault
+### Step 2: Install / Run TeleVault
 
 <details open>
-<summary><strong>Option A — Download the Standalone Application (Recommended)</strong></summary>
+<summary><strong>Option A — Standalone Executable (Recommended)</strong></summary>
 
-No Node.js installation or additional development dependencies are required.
+No Node.js installation or additional development dependencies required.
 
 1. Download `TeleVault.exe` from the repository's Releases section.
-2. Run the executable.
-3. Launch TeleVault and proceed with Telegram authentication.
+2. Double-click the executable to launch.
+3. Proceed with Telegram authentication.
 
 </details>
 
 <details>
 <summary><strong>Option B — Run or Build from Source</strong></summary>
 
-**Prerequisite:** Windows x64 and [Node.js](https://nodejs.org/) v18 or newer.
+**Prerequisite:** [Node.js](https://nodejs.org/) v18 or newer on Windows.
 
 ```powershell
 # Clone the repository
 git clone https://github.com/<your-username>/televault.git
-
-# Navigate into the project
 cd televault
 
 # Install dependencies
 npm install
 
-# Run TeleVault
+# Run in development mode
 npm start
 
 # Build standalone executable
@@ -139,11 +123,11 @@ npm run build:exe
 
 **Build Output:**
 
-The standalone executable will be generated at:
+The standalone executable is generated at:
 
 `dist/TeleVault.exe`
 
-The resulting application can run on compatible Windows x64 systems without requiring a separate Node.js installation.
+The executable can be distributed to compatible Windows x64 systems without requiring a separate Node.js installation.
 
 If PowerShell blocks `npm.ps1` because of execution policies, use:
 
@@ -155,67 +139,66 @@ npm.cmd run build:exe
 
 </details>
 
-### Step 3: Connect Telegram
+### Step 3: Authenticate Telegram
 
 1. Launch TeleVault.
-2. Enter your Telegram `API ID`.
-3. Enter your Telegram `API Hash`.
-4. Provide your phone number with the appropriate country code.
-5. Click **Continue**.
-6. Enter the verification code received through Telegram.
-7. Enter your two-step verification password if requested.
+2. Enter your Telegram `API ID` and `API Hash`.
+3. Enter your phone number with the country code.
+4. Click **Continue**.
+5. Enter the verification code received through Telegram.
+6. Enter your two-step verification password if enabled.
 
-Once authenticated, TeleVault establishes a connection to your Telegram account.
+### Step 4: Mount the Virtual Drive
 
-### Step 4: Mount Your Cloud Drive
-
-1. Select an available Windows drive letter, such as `T:`.
+1. Select an available drive letter, such as `T:`.
 2. Click **Mount Drive**.
-3. Open the mounted drive using the application or Windows File Explorer.
-4. Start managing your Telegram cloud files directly from your computer.
+3. Open the mounted drive through TeleVault or Windows File Explorer.
+4. Start accessing and managing your Telegram cloud files.
 
-You can optionally enable:
+Optional settings:
 
-- **Auto-Mount on Startup:** Automatically mount the drive when Windows starts.
-- **Run in Background:** Keep TeleVault active in the system tray after closing its main window.
+- **Auto-Mount on Startup:** Automatically mounts the drive when Windows starts.
+- **Run in Background:** Keeps TeleVault running in the system tray after closing the main window.
 
 ---
 
 ## Large File Handling
 
-One of the features I implemented in TeleVault is automatic large-file handling.
+TeleVault includes automatic file splitting and reconstruction to handle files exceeding Telegram's individual upload-size restrictions.
 
-Telegram has individual file-upload size restrictions, so TeleVault handles larger files by splitting them into smaller upload-compatible parts.
+### Upload Process
 
-### How it works
-
-1. A large file is added to the TeleVault drive.
-2. TeleVault checks its file size.
+1. A file is added to the TeleVault drive.
+2. The application checks its size.
 3. Files exceeding the configured `1500 MB` threshold are divided into smaller parts.
 4. Each part is uploaded separately to Telegram Saved Messages.
-5. SHA-256 checksums and file-part indexing are maintained to support file identification and integrity checks.
-6. When retrieving the file, TeleVault downloads the individual parts and reconstructs the original file.
+5. SHA-256 checksums and file-part indexing support file identification and integrity verification.
 
-**The important part:** The original file remains intact on your computer. Splitting is handled internally during cloud synchronization.
+### Download Process
+
+1. TeleVault identifies the indexed file parts.
+2. Each part is downloaded in chunks.
+3. The parts are reconstructed directly on disk.
+4. The original file is restored with its original content.
+
+The original file remains intact on the local computer. Splitting and reconstruction are handled internally.
 
 ---
 
 ## Privacy & Security
 
-TeleVault is designed to communicate directly with Telegram rather than relying on a separate third-party cloud storage server.
+- **Direct Telegram Communication:** Communicates with Telegram through its MTProto infrastructure.
+- **Local Credential Storage:** Stores API credentials and session information in `%APPDATA%\televault\config.json`.
+- **No Secrets in Repository:** Sensitive configuration files are excluded through `.gitignore`.
+- **No Separate Cloud Backend:** Telegram serves as the underlying cloud storage infrastructure.
 
-- **Direct Telegram Connection:** Uses Telegram's MTProto protocol for account communication.
-- **Local Credential Storage:** API credentials and session information are stored locally in `%APPDATA%\televault\config.json`.
-- **No Credentials in Repository:** Sensitive configuration files are excluded through `.gitignore`.
-- **No Additional Cloud Backend:** Telegram acts as the underlying storage infrastructure.
-
-### Important Security Notes
+### Security Considerations
 
 - Keep your Telegram API credentials and session information private.
-- Anyone with access to your authenticated session may be able to access your Telegram account.
-- Protect your Windows user account and local application configuration.
-- Keep independent backups of important files. TeleVault should not be treated as the only backup of irreplaceable data.
-- Telegram storage and upload restrictions still apply. Auto-splitting does not eliminate Telegram's account-level or service limitations.
+- Protect your Windows account and local configuration files.
+- An authenticated session may provide access to your Telegram account.
+- Maintain independent backups of important files.
+- Telegram's account-level upload limits, service restrictions, and storage policies still apply.
 
 ---
 
@@ -239,7 +222,7 @@ TeleVault/
         └── Authorization & Drive Control UI
 ```
 
-| Component | Responsibility |
+| File | Description |
 |---|---|
 | `main.js` | Electron main process, application lifecycle, system tray and drive mounting |
 | `preload.js` | Secure IPC communication through contextBridge |
@@ -247,7 +230,7 @@ TeleVault/
 | `telegramClient.js` | Telegram MTProto communication, uploads and downloads |
 | `syncEngine.js` | File monitoring, synchronization queue and SHA-256 processing |
 | `webdavServer.js` | Local WebDAV server for virtual drive integration |
-| `renderer/` | Application interface and authentication controls |
+| `renderer/` | Authentication and drive management interface |
 
 ---
 
@@ -259,31 +242,27 @@ TeleVault/
 | Node.js | Application runtime |
 | GramJS | Telegram MTProto client |
 | Telegram API | Cloud storage communication |
-| WebDAV | Local virtual drive integration |
+| WebDAV | Virtual drive integration |
 | Chokidar | File-system monitoring |
-| SHA-256 | File integrity and identification |
-| Electron Builder | Standalone Windows executable packaging |
+| SHA-256 | File integrity verification |
+| Electron Builder | Windows executable packaging |
 
 ---
 
-## Project Philosophy
+## Disclaimer
 
-I wanted to build something practical using infrastructure that already exists.
+TeleVault is an independent third-party application and is not affiliated with, endorsed by, or officially associated with Telegram.
 
-Most people use Telegram to communicate, exchange documents, and save files. TeleVault takes that existing functionality a step further by making Telegram storage accessible directly from the operating system.
+Telegram's storage infrastructure is used as the underlying cloud backend. Upload limits, account restrictions, availability, and applicable Telegram terms of service remain in effect.
 
-Rather than building another cloud storage platform with its own servers, infrastructure, and subscription model, I built a bridge that connects Telegram's cloud storage to the Windows file system.
-
-**No separate cloud storage subscription. No complicated file management. Just Telegram working as your personal cloud drive.**
+TeleVault should not be considered a replacement for independent backups of critical data.
 
 ---
 
 <div align="center">
 
-### TeleVault
+**TeleVault**
 
-**Your Telegram. Your Cloud. Your Drive.**
-
-Built with Electron, Node.js and Telegram MTProto.
+*Your Telegram. Your Cloud. Your Drive.*
 
 </div>
